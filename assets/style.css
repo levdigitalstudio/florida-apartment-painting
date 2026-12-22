@@ -4,10 +4,10 @@
 @font-face{font-family:Assistant;font-weight:200 800;font-display:swap;src:url(fonts/assistant-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F}
 
 /* Every wall color brings its own text, dark and light shades. */
-:root,[data-color=flamingo]{--wall:#e88f8b;--on:#3a0f1c;--deep:#3a0f1c;--tint:#fcefed}
+:root,[data-color=citrus]{--wall:#ffc917;--on:#0b1f4d;--deep:#0b1f4d;--tint:#fff6d9}
+[data-color=flamingo]{--wall:#e88f8b;--on:#3a0f1c;--deep:#3a0f1c;--tint:#fcefed}
 [data-color=keylime]{--wall:#c6d07a;--on:#26310c;--deep:#26310c;--tint:#f5f7e3}
 [data-color=gulf]{--wall:#7dbfc4;--on:#07323b;--deep:#07323b;--tint:#e9f5f5}
-[data-color=citrus]{--wall:#f0a94e;--on:#3d1e03;--deep:#3d1e03;--tint:#fdf2e0}
 [data-color=seagrape]{--wall:#2e5e52;--on:#eef6ea;--deep:#16352d;--tint:#eaf3ee}
 [data-color=nightswim]{--wall:#2b4478;--on:#eaf0fb;--deep:#14234a;--tint:#ebf0fa}
 [data-color=primer]{--wall:#eceae4;--on:#24272c;--deep:#24272c;--tint:#f4f3f0}
@@ -39,7 +39,8 @@ p{max-width:36em;text-wrap:pretty}
 /* header: the white ceiling above the wall */
 .top{position:sticky;top:0;z-index:10;background:#fff}
 .top .wrap{display:flex;align-items:center;gap:1.75rem;height:4.25rem}
-.brand{font-family:Karantina,sans-serif;font-weight:700;font-size:1.9rem;line-height:1;text-decoration:none;margin-inline-end:auto}
+.brand{display:block;margin-inline-end:auto}
+.brand img{height:3.3rem;width:auto}
 .top nav{display:flex;align-items:center;gap:1.75rem}
 .top nav a{text-decoration:none;font-weight:600}
 .top nav a:not(.btn):hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
@@ -120,7 +121,8 @@ section{padding-block:clamp(4rem,9vw,8rem)}
 
 footer{background:var(--deep);color:#fff;padding-block:3.5rem;transition:background-color .6s}
 footer .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem}
-footer .brand{font-size:2.6rem;display:inline-block;margin-bottom:.6rem}
+footer .brand{display:inline-block;margin-bottom:.8rem}
+footer .brand img{height:4.6rem}
 footer li{margin-bottom:.35rem}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 footer :focus-visible{outline-color:#fff;box-shadow:none}
@@ -189,7 +191,6 @@ footer .wrap>ul{min-width:0}
 @media (max-width:900px){
   .top .wrap{gap:.75rem}
   .menu{display:block;order:3;min-height:2.75rem;padding:.3rem .9rem;font:700 1rem Assistant,sans-serif;background:none;border:2px solid var(--deep);color:var(--deep);cursor:pointer}
-  .brand{font-size:1.6rem}
   .top nav{display:none;position:absolute;top:100%;inset-inline:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.25rem 1.5rem;box-shadow:0 12px 20px #0002}
   .top nav.open{display:flex}
   .top nav a:not(.btn){padding:.8rem 0;font-size:1.2rem}
@@ -226,10 +227,10 @@ footer .wrap>ul{min-width:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:420px){
   .top .wrap{gap:.5rem}
-  .brand{font-size:1.35rem;min-width:0;line-height:.95;text-wrap:balance}
+  .top .brand{flex:0 1 auto;min-width:0}
+  .top .brand img{height:auto;max-height:3rem;max-width:100%}
   .top .btn.lang,.menu{padding-inline:.65rem;flex:none}
-  footer .brand{font-size:2.2rem}
 }
 @media (max-width:1150px) and (orientation:landscape){.chip{width:4.6rem}.chip span{font-size:.78rem;padding-inline:.35rem}.chips{gap:.35rem}}
 .top .tel{white-space:nowrap}
-@media (max-width:1100px) and (min-width:901px){.top .wrap,.top nav{gap:1.1rem}.brand{font-size:1.6rem}}
+@media (max-width:1100px) and (min-width:901px){.top .wrap,.top nav{gap:1.1rem}}

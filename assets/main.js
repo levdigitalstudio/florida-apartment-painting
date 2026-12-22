@@ -21,8 +21,7 @@
     el.classList.remove("ph");
   });
   /* optional details stay hidden until they are filled in */
-  $$("[data-opt]").forEach(function (el) { if (!val[el.dataset.opt]) el.hidden = true; });
-  if (val.name) document.title += " | " + val.name;
+  $$("[data-opt]").forEach(function (el) { el.hidden = !val[el.dataset.opt]; });
   var tel = (S.phone || "").replace(/[^\d+]/g, "");
   $$("[data-tel]").forEach(function (a) { if (tel) a.href = "tel:" + tel; });
   $$("[data-mail]").forEach(function (a) { if (S.email) a.href = "mailto:" + S.email; });
@@ -58,7 +57,7 @@
     var sel = $("#color"); if (sel) sel.value = id;
   }
   $$("[name=wall]").forEach(function (r) { r.addEventListener("change", function () { setColor(r.value, true); }); });
-  setColor(root.dataset.color || "flamingo", false, true);
+  setColor(root.dataset.color || "citrus", false, true);
   if ($("#color") && !store.get("wall")) $("#color").value = "";
   if ($("#color")) $("#color").addEventListener("change", function () { if (this.value) setColor(this.value); });
 
@@ -145,7 +144,7 @@
       if (S.formEndpoint) {
         var b = $("[type=submit]", form); b.disabled = true;
         fetch(S.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
-          .then(function (r) { if (!r.ok) throw 0; form.reset(); setColor(store.get("wall") || "flamingo"); msg(t("Your request was sent.", "הבקשה נשלחה.")); })
+          .then(function (r) { if (!r.ok) throw 0; form.reset(); setColor(store.get("wall") || "citrus"); msg(t("Your request was sent.", "הבקשה נשלחה.")); })
           .catch(function () { msg(t("The request didn't go through. Try again, or copy the text below and send it to us.", "הבקשה לא נשלחה. אפשר לנסות שוב, או להעתיק את הטקסט ולשלוח אלינו."), true); })
           .finally(function () { b.disabled = false; });
       } else if (S.email) {
