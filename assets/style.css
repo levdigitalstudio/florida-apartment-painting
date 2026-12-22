@@ -181,7 +181,8 @@ fieldset.full{border:0;padding:0;margin:0}
 .done:empty{display:none}
 .done pre{white-space:pre-wrap;font:inherit;margin:.8rem 0;padding:1rem;background:#fff}
 .side dt{font-weight:700;margin-top:1.2rem}
-.side dt:first-child{margin-top:0}
+.side div:first-child dt{margin-top:0}
+footer .wrap>ul{min-width:0}
 .side dd{font-size:1.15rem}
 [hidden]{display:none!important}
 
@@ -225,8 +226,10 @@ fieldset.full{border:0;padding:0;margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:420px){
   .top .wrap{gap:.5rem}
-  .brand{font-size:1.35rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand{font-size:1.35rem;min-width:0;line-height:.95;text-wrap:balance}
   .top .btn.lang,.menu{padding-inline:.65rem;flex:none}
   footer .brand{font-size:2.2rem}
 }
 @media (max-width:1150px) and (orientation:landscape){.chip{width:4.6rem}.chip span{font-size:.78rem;padding-inline:.35rem}.chips{gap:.35rem}}
+.top .tel{white-space:nowrap}
+@media (max-width:1100px) and (min-width:901px){.top .wrap,.top nav{gap:1.1rem}.brand{font-size:1.6rem}}

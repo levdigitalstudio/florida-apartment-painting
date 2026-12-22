@@ -2,7 +2,7 @@
 
 Static site in English, with a Hebrew (right-to-left) version in `he/`. No build step: open `index.html`.
 
-- `assets/config.js`: business name, phone, email, service area, hours. Empty fields show as bracketed placeholders.
+- `assets/config.js`: business name, phone, email, service area, hours. Empty email and hours stay hidden. Without an email or form endpoint, the estimate form opens WhatsApp.
 - `assets/style.css`, `assets/main.js`: shared by all pages.
 - `assets/img/room.webp` and `room-tall.webp` have a see-through wall, which is how the color picker repaints it.
 

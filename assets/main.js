@@ -20,6 +20,8 @@
     el.textContent = v;
     el.classList.remove("ph");
   });
+  /* optional details stay hidden until they are filled in */
+  $$("[data-opt]").forEach(function (el) { if (!val[el.dataset.opt]) el.hidden = true; });
   if (val.name) document.title += " | " + val.name;
   var tel = (S.phone || "").replace(/[^\d+]/g, "");
   $$("[data-tel]").forEach(function (a) { if (tel) a.href = "tel:" + tel; });
@@ -149,8 +151,12 @@
       } else if (S.email) {
         location.href = "mailto:" + S.email + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(text);
         msg(t("Your email app should open with the request filled in. Press send there to finish. If nothing opened, copy this text and email it to us.", "תוכנת המייל אמורה להיפתח עם הבקשה מוכנה, ונשאר ללחוץ בה על שליחה. אם דבר לא נפתח, אפשר להעתיק את הטקסט ולשלוח אלינו במייל."), true);
+      } else if (S.whatsapp) {
+        var url = "https://wa.me/" + S.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(subj + "\n" + text);
+        window.open(url, "_blank", "noopener");
+        msg(t("WhatsApp should open with your request written out. Press send there to finish. If nothing opened, call us or copy this text into a message.", "וואטסאפ אמור להיפתח עם הבקשה כתובה, ונשאר ללחוץ בו על שליחה. אם דבר לא נפתח, אפשר להתקשר או להעתיק את הטקסט להודעה."), true);
       } else {
-        msg(t("This form isn't connected yet: add an email address in assets/config.js. This is what it will send:", "הטופס עוד לא מחובר: יש להוסיף כתובת מייל בקובץ assets/config.js. זה מה שיישלח:"), true);
+        msg(t("This form isn't connected yet: add an email address or WhatsApp number in assets/config.js. This is what it will send:", "הטופס עוד לא מחובר: יש להוסיף מייל או מספר וואטסאפ בקובץ assets/config.js. זה מה שיישלח:"), true);
       }
     });
   }
